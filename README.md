@@ -59,4 +59,5 @@ Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personali
 
 ## Creditos
 - **Idea original, diseno, ingenieria inversa de hardware y pruebas:** Fran Reyes Aguilera (@EducActiva)
+- **NesterGPd, más de 20 años programando desde NESTERGPd32 para la GP32**
 - **Asistente de arquitectura de software y asistencia técnica:** Gemini (IA de Google)
