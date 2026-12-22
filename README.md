@@ -22,7 +22,7 @@ Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personali
 
 ### Metodo 1: Instalacion con NanoStation Manager
 1. Descarga **Backup_eMMC_M27.zip** y el paquete de **RetroArch SD** desde la seccion **Releases**.
-2. Descomprime **Backup_eMMC_M27.zip** en una carpeta de tu PC (y opcionalmente en la raiz de tu microSD) y copia el contenido de **RetroArch SD** a la raiz de la microSD.
+2. Descomprime **Backup_eMMC_M27.zip** en una carpeta de tu PC (y opcionalmente en la raiz de tu microSD) y descomprime el contenido de **RetroArch_SD_Pack.zip** a la raiz de la microSD.
 3. Descarga **tools/NanoStation_Manager.exe** y **tools/NanoStation_Manager.ps1** en `C:\adb\`.
 4. Con la consola apagada, conectala al PC en **Modo Recovery** (manteniendo **Vol- + Power** al enchufar el cable USB-C).
 5. Abre **NanoStation_Manager.exe**, pulsa **1. Comprobar Conexion M27** y luego **2. Hacer Backup Completo al PC** para guardar tu sistema original.
@@ -32,7 +32,7 @@ Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personali
 ---
 
 ### Metodo 2: Backup e Instalacion Manual mediante ADB (Modo Recovery)
-1. Descomprime **Backup_eMMC_M27.zip** dentro de tu microSD de modo que quede la carpeta `/Backup_eMMC_M27/` con `userdata.img` y `system.img` dentro, y copia los archivos de **RetroArch SD** a la raiz de la tarjeta.
+1. Descomprime **Backup_eMMC_M27.zip** dentro de tu microSD de modo que quede la carpeta `/Backup_eMMC_M27/` con `userdata.img` y `system.img` dentro, y copia los archivos de **RetroArch_SD_Pack.zip** a la raiz de la tarjeta.
 2. Apaga la consola y conectala al PC en **Modo Recovery** (**Vol- + Power** + cable USB-C).
 3. Abre una ventana de comandos (`CMD`) en tu carpeta `C:\adb\` y haz primero una copia de seguridad de tu sistema original en la microSD:
    ```cmd
@@ -55,6 +55,7 @@ Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personali
 3. **Para hacer Backup previo:** Ve a la pestana **Advanced Function**, selecciona **ExportImage**, indica el sector de inicio (*Start*) y tamano (*Count*) de las particiones `system` y `userdata` segun la tabla de particiones de tu placa y pulsa **ExportImage**.
 4. **Para flashear el CFW:** En la pestana **Download Image**, carga el archivo `parameter` de la M27, marca unicamente las casillas **system** y **userdata** apuntando a los archivos `system.img` y `userdata.img` descomprimidos (asegurate de **NO** marcar `loader` ni `boot` si no los vas a sustituir) y pulsa **Run**.
 5. Cuando el registro indique **Download Image OK**, desconecta el USB y enciende la consola.
+6. Descomprime **RetroArch_SD_Pack.zip** en la raíz de tu SD.
 
 
 ## Creditos
