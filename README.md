@@ -1,6 +1,6 @@
 # Nano-Station CFW (SJGAM M27)
-Frontend ultraligero (~31 KB) y sistema personalizado para SJGAM M27 (Android 4.4.2 / RK3188).
-## Caracteristicas Principales
+Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personalizado para SJGAM M27 (Android 4.4.2 / RK3188).
+## Caracteristicas Principales del FrontEnd Nano-Station.
 - Compatible directamente con tarjetas SD y estructuras de ROMs de **ES-DE, ArkOS, ROCKNIX y AmberELEC / EmuELEC** (incluyendo gamelist.xml y caratulas).
 - Autodeteccion de tarjeta SD (/mnt/external_sd/roms o raiz) y orden alfabetico A-Z.
 - Salto alfabetico rapido con Izquierda / Derecha o gatillos L2 / R2.
@@ -11,18 +11,52 @@ Frontend ultraligero (~31 KB) y sistema personalizado para SJGAM M27 (Android 4.
 - Cambio de idioma instantaneo Espanol / Ingles pulsando [START] en la pantalla de sistemas.
 
 ## Emuladores Incluidos en la Imagen CFW
+- **Muphen:** Preconfigurado y optimizado.
 - **RetroArch:** Preconfigurado con cores en SD. Menu interno: **SELECT + START**.
 - **PPSSPP (PSP):** Version optimizada para RK3188. Menu interno: **R2** (al ser version beta, configurar controles previamente desde el menu ANDROID / APPS).
 - **DraStic (Nintendo DS):** Configurado y listo para jugar. Menu interno: **Volumen +**.
 
 ## Instalacion del CFW Completo (.img) y Paquete SD
-1. Descarga **Backup_eMMC_M27.zip** y el paquete de RetroArch SD desde la seccion **Releases**.
-2. Descomprime **Backup_eMMC_M27.zip** en tu PC y copia las carpetas de RetroArch a la raiz de tu microSD.
-3. Descarga **tools/NanoStation_Manager.exe** y **tools/NanoStation_Manager.ps1** en C:\adb\.
+
+> **ESTA IMAGEN SUSTITUYE AL SISTEMA DEL CHIP. ¡HAZ COPIA DE SEGURIDAD ANTES! USALO BAJO TU PROPIA RESPONSABILIDAD.**
+
+### Metodo 1: Instalacion con NanoStation Manager
+1. Descarga **Backup_eMMC_M27.zip** y el paquete de **RetroArch SD** desde la seccion **Releases**.
+2. Descomprime **Backup_eMMC_M27.zip** en una carpeta de tu PC (y opcionalmente en la raiz de tu microSD) y copia el contenido de **RetroArch SD** a la raiz de la microSD.
+3. Descarga **tools/NanoStation_Manager.exe** y **tools/NanoStation_Manager.ps1** en `C:\adb\`.
 4. Con la consola apagada, conectala al PC en **Modo Recovery** (manteniendo **Vol- + Power** al enchufar el cable USB-C).
-5. Abre **NanoStation_Manager.exe**, pulsa **1. Comprobar Conexion M27** y luego **3. Restaurar Backup desde PC** eligiendo la carpeta descomprimida.
-6. Al finalizar, desconecta el USB, manten **Power** 10 segundos para apagar y enciende la consola.
+5. Abre **NanoStation_Manager.exe**, pulsa **1. Comprobar Conexion M27** y luego **2. Hacer Backup Completo al PC** para guardar tu sistema original.
+6. Pulsa **3. Restaurar Backup desde PC** eligiendo la carpeta descomprimida de Nano-Station.
+7. Al finalizar, desconecta el USB, manten **Power** 10 segundos para apagar y enciende la consola.
+
+---
+
+### Metodo 2: Backup e Instalacion Manual mediante ADB (Modo Recovery)
+1. Descomprime **Backup_eMMC_M27.zip** dentro de tu microSD de modo que quede la carpeta `/Backup_eMMC_M27/` con `userdata.img` y `system.img` dentro, y copia los archivos de **RetroArch SD** a la raiz de la tarjeta.
+2. Apaga la consola y conectala al PC en **Modo Recovery** (**Vol- + Power** + cable USB-C).
+3. Abre una ventana de comandos (`CMD`) en tu carpeta `C:\adb\` y haz primero una copia de seguridad de tu sistema original en la microSD:
+   ```cmd
+   adb shell busybox mkdir -p /mnt/external_sd/Backup_Original_M27
+   adb shell busybox dd if=/dev/block/platform/emmc/by-name/userdata of=/mnt/external_sd/Backup_Original_M27/userdata.img
+   adb shell busybox dd if=/dev/block/platform/emmc/by-name/system of=/mnt/external_sd/Backup_Original_M27/system.img
+   ```
+4. Una vez terminado el backup, flashea las imagenes del CFW desde la microSD a la memoria interna (eMMC):
+   ```cmd
+   adb shell busybox dd if=/mnt/external_sd/Backup_eMMC_M27/userdata.img of=/dev/block/platform/emmc/by-name/userdata
+   adb shell busybox dd if=/mnt/external_sd/Backup_eMMC_M27/system.img of=/dev/block/platform/emmc/by-name/system
+   ```
+5. Desconecta el cable USB-C, manten pulsado **Power** durante 10 segundos para apagar por completo y enciende la consola.
+
+---
+
+### Metodo 3: Backup e Instalacion con Rockchip AndroidTool v2.84 (Modo Loader)
+1. Instala los drivers ejecutando **Rockchip_DriverAssistant_v5.12** (`DriverInstall.exe` -> *Install Driver*) y reinicia el PC si te lo pide.
+2. Con la consola apagada, conectala al PC manteniendo **Vol+** (o **Vol-** segun revision de placa) al enchufar el USB-C hasta que **AndroidTool v2.84** muestre abajo **"Found One LOADER Device"**.
+3. **Para hacer Backup previo:** Ve a la pestana **Advanced Function**, selecciona **ExportImage**, indica el sector de inicio (*Start*) y tamano (*Count*) de las particiones `system` y `userdata` segun la tabla de particiones de tu placa y pulsa **ExportImage**.
+4. **Para flashear el CFW:** En la pestana **Download Image**, carga el archivo `parameter` de la M27, marca unicamente las casillas **system** y **userdata** apuntando a los archivos `system.img` y `userdata.img` descomprimidos (asegurate de **NO** marcar `loader` ni `boot` si no los vas a sustituir) y pulsa **Run**.
+5. Cuando el registro indique **Download Image OK**, desconecta el USB y enciende la consola.
+
 
 ## Creditos
 - **Idea original, diseno, ingenieria inversa de hardware y pruebas:** Fran Reyes Aguilera (@EducActiva)
-- **Arquitectura de software, desarrollo de codigo y asistencia tecnica:** Gemini (IA de Google)
+- **Asistente de arquitectura de software y asistencia técnica:** Gemini (IA de Google)
