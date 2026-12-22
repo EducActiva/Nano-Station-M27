@@ -62,3 +62,10 @@ Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personali
 - **Idea original, diseno, ingenieria inversa de hardware y pruebas:** Fran Reyes Aguilera (@EducActiva)
 - **NesterGPd, más de 20 años programando desde NESTERGPd32 para la GP32**
 - **Asistente de arquitectura de software y asistencia técnica:** Gemini (IA de Google)
+
+<img width="1600" height="720" alt="WhatsApp Image 2026-12-22 at 14 39 19" src="https://github.com/user-attachments/assets/50732d8d-fdfb-464c-9c45-08f0dd0e741d" />
+<img width="1600" height="720" alt="WhatsApp Image 2026-12-22 at 14 39 18" src="https://github.com/user-attachments/assets/f8653b8e-e1c8-49e8-b2a1-4a93df856514" />
+<img width="1600" height="720" alt="WhatsApp Image 2026-12-22 at 14 39 18 (4)" src="https://github.com/user-attachments/assets/f619a147-4e04-4fbc-b425-0297d0290870" />
+<img width="1600" height="720" alt="WhatsApp Image 2026-12-22 at 14 39 18 (3)" src="https://github.com/user-attachments/assets/b4d24095-6769-463c-98d9-036794fec925" />
+<img width="1600" height="720" alt="WhatsApp Image 2026-12-22 at 14 39 18 (2)" src="https://github.com/user-attachments/assets/c261e303-aa40-41e2-8494-895865b3f99f" />
+<img width="1600" height="720" alt="WhatsApp Image 2026-12-22 at 14 39 18 (1)" src="https://github.com/user-attachments/assets/7be6813b-4408-4523-9469-f3c4457e306f" />
