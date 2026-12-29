@@ -18,7 +18,7 @@ Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personali
 
 ## Instalacion del CFW Completo (.img) y Paquete SD
 
-> **ESTA IMAGEN SUSTITUYE AL SISTEMA DEL CHIP. ¡HAZ COPIA DE SEGURIDAD ANTES! USALO BAJO TU PROPIA RESPONSABILIDAD.**
+> **¡MUY IMPORTANTE!, ESTA IMAGEN SUSTITUYE AL SISTEMA DEL CHIP. ¡HAZ COPIA DE SEGURIDAD ANTES! USALO BAJO TU PROPIA RESPONSABILIDAD Y SÓLO SI SABES QUÉ ESTÁS HACIENDO**
 
 ### Metodo 1: Instalacion con NanoStation Manager
 1. Descarga **Backup_eMMC_M27.zip** y el paquete de **RetroArch SD** desde la seccion **Releases**.
