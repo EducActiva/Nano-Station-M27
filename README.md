@@ -1,4 +1,4 @@
-# Nano-Station CFW (SJGAM M27)
+# Nano-Station CFW (SJGAM M27). Versión beta, ¡usar bajo tu responsabilidad!
 Modificación Android Kit Kat y Frontend ultraligero (~31 KB), sistema personalizado para SJGAM M27 (Android 4.4.2 / RK3188).
 ## Caracteristicas Principales del FrontEnd Nano-Station.
 - Compatible directamente con tarjetas SD y estructuras de ROMs de **ES-DE, ArkOS, ROCKNIX y AmberELEC / EmuELEC** (incluyendo gamelist.xml y caratulas).
